@@ -11,133 +11,156 @@
   padding: 0;
 }
 
-body {
+html, body, #root {
   background-color: var(--bg-color);
   color: var(--text-primary);
   font-family: var(--font-main);
-  width: 100%;
-  max-width: 1140px;
-  margin: 0 auto;
-  padding: 0 20px;
+  width: 100dvw;
+  height: 100dvh;
+  overflow: hidden; /* Locks viewport so nothing ever scrolls */
+  display: flex;
+  flex-direction: column;
 }
+
 img {
   max-width: 100%;
   height: auto;
   display: block;
 }
-header{
-  display: flex;
-   flex-wrap: wrap;
-padding: 16px 220px;
-justify-content: space-between;
-align-items: center;
-align-self: stretch;
+
+/* 1. MOBILE-FIRST HEADER & NAVBAR (Base styles for small screens) */
+.navbar-wrapper {
+  width: min(92%, 1200px); /* Leaves space on the left and right edges */
+  margin: 16px auto 0;     /* Leaves breathing room at the top */
+  padding: 12px 16px;
 }
+
 .navbar {
+  width: 100%;
   display: flex;
-  flex-wrap: wrap;
-justify-content: space-between;
-align-items: center;
-flex: 1 0 0;
-}
-.nav-links{
-  display: flex;
-  justify-content: space-between;
+  justify-content: center; /* Centers the logo cleanly when links are hidden */
   align-items: center;
-  list-style: none;
-  gap: 1.5rem;
-  margin: 0;
-  padding: 14px 16px;
-  background: var(--bg-color);  
 }
+
+.nav-links {
+  display: none; /* Hidden by default on mobile */
+}
+
 .nav-links a {
   display: block;
   color: var(--text-primary);
   text-decoration: none;
-  padding: 8px 12px;
+  padding: 6px 8px;
+  font-size: clamp(0.9rem, 1.5vw, 1rem);
 }
 
 .nav-links a:hover {
-  background: none;
   color: var(--accent-color);
 }
 
-.hero{
+/* 2. MOBILE-FIRST HERO SECTION */
+.hero {
+  flex: 1; /* Automatically fills remaining screen height */
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 16px 20px;
   display: flex;
-height: 790px;
-padding: 67px 220px;
-flex-direction: column;
-align-items: center;
-gap: 13px;
-align-self: stretch;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
 }
-.hero-content{
+
+.hero-content {
+  width: 100%;
   display: flex;
-flex-direction: column;
-justify-content: center;
-align-items: center;
-gap: 40px;
-align-self: stretch;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: clamp(16px, 3.5vh, 40px); /* Scales vertical spacing with window height */
 }
-.hero-image{
- width: 160px;
-height: 161px;
-fill: url(<path-to-image>) lightgray 50% / cover no-repeat;
-stroke-width: 4px;
-stroke: #FFF;
+
+.hero-image {
+  width: clamp(110px, 18vh, 160px);
+  height: clamp(110px, 18vh, 160px);
+  border-radius: 50%;
+  object-fit: cover;
+  border: 4px solid #FFF;
 }
-.text-block{
-display: flex;
-width: 1358px;
-flex-direction: column;
-align-items: flex-start;
-gap: 24px;
+
+.text-block {
+  width: 100%; /* Replaces fixed 1358px so text stays centered & unclipped */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(8px, 2vh, 24px);
 }
-.hero-actions{
- display: flex;
-padding: 20px;
-align-items: center;
-gap: 10px;
-border-radius: 8px;
-background: #4F9CF9;
+
+.hero-title {
+  width: 100%;
+  color: var(--text-primary);
+  text-align: center;
+  font-family: var(--font-main);
+  font-size: clamp(2rem, 6vw, 4rem); /* Fluidly scales from 32px on mobile to 64px on desktop */
+  font-weight: 200;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
 }
-.hero-title{
-  align-self: stretch;
-  color: #1E1E1E;
-text-align: center;
-/* Text */
-font-family: Roboto;
-font-size: 64px;
-font-style: normal;
-font-weight: 200;
-line-height: 121.6%; /* 77.824px */
-letter-spacing: -1.28px;
+
+.hero-actions {
+  display: inline-flex;
+  padding: clamp(14px, 2vh, 20px) clamp(20px, 3vw, 28px);
+  align-items: center;
+  gap: 10px;
+  border-radius: 8px;
+  background: var(--accent-color);
+  cursor: pointer;
 }
-.btn-primary{
+
+.btn-primary {
   color: #FFF;
-/* Paragraph/P2/Medium */
-font-family: Inter;
-font-size: 18px;
-font-style: normal;
-font-weight: 500;
-line-height: 23px; /* 127.778% */
-letter-spacing: -0.36px;
+  text-decoration: none;
+  font-family: 'Inter', sans-serif;
+  font-size: clamp(16px, 2vw, 18px);
+  font-weight: 500;
+  line-height: 1.2;
 }
-.arrow{
+
+.arrow {
   width: 10px;
-height: 10px;
+  height: 10px;
 }
-@media (max-width: 768px) {
-  .hero {
-    padding: 40px 20px !important;
-  }
+
+/* 3. DESKTOP ENHANCEMENTS (Mobile-first min-width query) */
+@media (min-width: 768px) {
   .navbar-wrapper {
-    padding: 20px !important;
-    justify-content: center;
+  width: min(88%, 1200px);
+    margin: 28px auto 0; /* More top & side breathing room on desktop */
+    padding: 16px 24px;
   }
-  #root {
-    width: 100% !important;
-    padding: 0 15px !important;
-    box-sizing: border-box !important;
+.navbar {
+    justify-content: space-between; /* Logo on left, links on right */
+  }
+
+  .nav-links {
+    display: flex; /* Visible only on large screens */
+    align-items: center;
+    list-style: none;
+    gap: 2rem;
+  }
+
+  .nav-links a {
+    display: block;
+    color: var(--text-primary);
+    text-decoration: none;
+    padding: 8px 12px;
+    font-size: 1rem;
+    transition: color 0.2s ease;
+  }
+  .nav-links a:hover {
+    color: var(--accent-color);
+  }
+  .hero {
+    padding: 32px 48px;
   }
 }
