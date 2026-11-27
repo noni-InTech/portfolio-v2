@@ -5,7 +5,7 @@ export default function Hero() {
   return (
     <section className="hero">
       <div className="hero-content">
-
+ 
         <div className="hero-visual">
         <img className="hero-image" src={pfpImage} alt="Chinonso profile" />
       </div>
