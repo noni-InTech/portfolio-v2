@@ -1,5 +1,5 @@
 import pfpImage from '../assets/pfp.png';
-import arrow from '../assets/arrow.svg';
+import arrow from '../assets/Arrow.svg';
 
 export default function Hero() {
   return (
